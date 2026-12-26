@@ -1,0 +1,71 @@
+# Which mcMMO anvils ask for confirmation. A disabled one behaves as if this plugin was not installed.
+repair:
+  enabled: true
+salvage:
+  enabled: true
+
+confirmation:
+  # How long the player has to decide, in seconds. The window closes by itself afterwards.
+  timeout-seconds: 30
+  # How far from the anvil the player may be when confirming, in blocks.
+  max-anvil-distance: 6.0
+
+legacy-clients:
+  # What to do for clients older than 1.21.6, which have no dialogs. Requires ViaVersion on this server.
+  #   CHEST_GUI - ask in a chest menu instead
+  #   VANILLA   - do not ask, let mcMMO handle the click on its own
+  fallback: CHEST_GUI
+
+# Log every prompt and its outcome: player, action, item and result.
+# Lines are written at INFO level with a [DEBUG] prefix, because the default server
+# logging configuration discards real DEBUG records.
+debug: false
+
+# All messages use MiniMessage: https://docs.papermc.io/adventure/minimessage/format/
+# Set a message to an empty string to leave it out. Use <newline> for line breaks.
+# Item and enchantment names are translated by the client into the player's own language.
+messages:
+  repair:
+    title: "Repair this item?"
+    # Placeholders: <current>, <after>, <max>, <amount>
+    durability: "<gray>Durability: <white><current></white> → <green><after></green> / <max> (<green>+<amount></green>)"
+    # Shown when Super Repair can trigger. Placeholders: <chance> (percent), <after>, <max>, <amount>
+    super-repair: "<gray>Super Repair (<chance>% chance): up to <green><after></green> / <max>"
+    # Placeholders: <count>, <material>
+    cost: "<gray>Uses up: <white><count>x <material></white>"
+    # Shown when Arcane Forging decides about each enchantment separately.
+    # Placeholders: <enchantments>, <rank>, <kept>, <lowered>, <lost> (percent, for each enchantment)
+    enchantments-at-risk: "<newline><red><bold>Enchantments may be lost!</bold></red><newline><gray>At risk: <white><enchantments></white><newline>For each one (Arcane Forging rank <rank>):<newline><green><kept>% kept</green>, <yellow><lowered>% lowered by a level</yellow>, <red><lost>% lost</red>"
+    # Shown when the player has not unlocked Arcane Forging. Placeholders: <enchantments>
+    enchantments-lost: "<newline><red><bold>All enchantments will be lost!</bold></red><newline><gray>You have not unlocked Arcane Forging: <white><enchantments></white>"
+    confirm: "<green>Repair"
+    cancel: "<red>Cancel"
+
+  salvage:
+    title: "Salvage this item?"
+    # Placeholders: <count>, <material>
+    returns: "<gray>You get back: <white><count>x <material></white>"
+    # Shown when every enchantment is certain to be recovered. Placeholders: <enchantments>
+    enchantments-kept: "<gray>You also get an enchanted book: <white><enchantments></white>"
+    # Shown when Arcane Salvage decides about each enchantment separately.
+    # Placeholders: <enchantments>, <rank>, <kept>, <lowered>, <lost> (percent, for each enchantment)
+    enchantments-at-risk: "<newline><gray>You may recover a book with: <white><enchantments></white><newline>For each one (Arcane Salvage rank <rank>):<newline><green><kept>% kept</green>, <yellow><lowered>% lowered by a level</yellow>, <red><lost>% lost</red>"
+    # Shown when the player has not unlocked Arcane Salvage. Placeholders: <enchantments>
+    enchantments-lost: "<newline><red>All enchantments will be lost: <white><enchantments></white>"
+    warning: "<newline><red><bold>The item will be destroyed. This cannot be undone!</bold></red>"
+    confirm: "<red>Salvage"
+    cancel: "<green>Keep the item"
+
+  # Sent when the player confirms, but the action can no longer be performed. The item is left untouched.
+  item-changed: "<red>Cancelled: you are no longer holding the same item."
+  cost-changed: "<red>Cancelled: the repair material in your inventory has changed."
+  too-far: "<red>Cancelled: you are too far from the anvil."
+  anvil-gone: "<red>Cancelled: the anvil is no longer there."
+  timed-out: "<red>Cancelled: you did not confirm in time."
+  unavailable: "<red>Cancelled: you cannot do this right now."
+
+  # Sent when the player declines.
+  declined: "<gray>Cancelled. Your item was not changed."
+
+  reloaded: "<green>mcmmo-use-confirmation configuration reloaded."
+  reload-failed: "<red>config.yml is not valid YAML, the previous configuration stays in use. See the console."
