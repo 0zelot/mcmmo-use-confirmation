@@ -1,0 +1,24 @@
+name: mcmmo-use-confirmation
+version: '${project.version}'
+main: fyi.ozelot.mcmmouseconfirmation.McmmoUseConfirmationPlugin
+api-version: '26.3'
+description: ${project.description}
+author: Ozelot
+website: https://ozelot.fyi
+depend: [mcMMO]
+softdepend: [ViaVersion]
+
+commands:
+  mcmmoconfirm:
+    description: mcmmo-use-confirmation administration.
+    usage: /<command> reload
+    permission: mcmmoconfirm.reload
+
+permissions:
+  mcmmoconfirm.reload:
+    description: Allows reloading the mcmmo-use-confirmation configuration.
+    default: op
+  mcmmoconfirm.bypass:
+    description: Repairs and salvages without the confirmation window.
+    # Not granted to operators, so that they see what other players see.
+    default: false
